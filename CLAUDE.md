@@ -38,7 +38,8 @@
 - 「記念日・期限」の節の通知とカードは画像ではなく HTML で組んだ表示例。文言は年齢表の
   `app_ja.arb`(`notifyExpiryTitle` / `anniversaryInDays` / `expiryInDays` など)と同じにしてある。
   アプリ側の文言を変えたらここも合わせる
-- iPhone 版は「準備中」表記。App Store で公開されたらボタンを足す
+- ヒーローに Google Play と App Store の 2 ボタン(iOS 版は 2026-11-29 公開)。App Store の URL は
+  国を含まない `https://apps.apple.com/app/id6822620712`(ポリシーの表も同じ)。`.soon` の CSS は未使用のまま残してある
 - スラパズ！のサムネイルに**水着ステージ・ご褒美画像は使わない**
   （ゲーム側の `release_checklist_policy.md` の方針と、受託ページとしての体裁の両方から）
 - アプリの画像は `assets/apps/` に置く（CSP が `img-src 'self' data:` なので外部URL不可）。
