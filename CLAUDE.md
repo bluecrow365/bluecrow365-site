@@ -96,7 +96,7 @@ favicon・OGP 画像・`privacy/policy.css` も同じ青系に揃えてある(�
 
 ### 見出しの折り返し
 `h1, h2, h3, .lead` に `word-break: auto-phrase`(文節の途中で折り返さない)。それでも 1 語だけ
-次の行に落ちる見出しは、まとめたい部分を `<span class="nw">`(nowrap)で囲む(ヒーローの「もう数えなくていい。」)
+次の行に落ちる見出しは、まとめたい部分を `<span class="nw">`(nowrap)で囲む(ヒーローの「もう忘れない。」)
 
 ### アクセシビリティ
 `:focus-visible` に輪郭線を出している。`prefers-reduced-motion: reduce` ではスムーズスクロールを止める。
