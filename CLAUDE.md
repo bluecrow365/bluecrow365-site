@@ -43,7 +43,7 @@
   `app_ja.arb`(`notifyExpiryTitle` / `anniversaryInDays` / `expiryInDays` など)と同じにしてある。
   アプリ側の文言を変えたらここも合わせる
 - ヒーローに Google Play と App Store の 2 ボタン(iOS 版は 2026-11-29 公開)。App Store の URL は
-  国を含まない `https://apps.apple.com/app/id6822620712`(ポリシーの表も同じ)。`.soon` の CSS は未使用のまま残してある
+  日本ストアの `https://apps.apple.com/jp/app/id6822620712`(国なしだと米国ストア=英語ページに飛ぶため。2026-12-04。ポリシーは日本語の表だけ /jp/、他言語は国なしのまま)。`.soon` の CSS は未使用のまま残してある
 - スラパズ！のサムネイルに**水着ステージ・ご褒美画像は使わない**
   （ゲーム側の `release_checklist_policy.md` の方針と、受託ページとしての体裁の両方から）
 - アプリの画像は `assets/apps/` に置く（CSP が `img-src 'self' data:` なので外部URL不可）。
