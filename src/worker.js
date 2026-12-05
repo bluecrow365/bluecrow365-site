@@ -9,9 +9,48 @@ export default {
       return new Response("Method Not Allowed", { status: 405 });
     }
 
+    if (url.pathname === "/app" || url.pathname === "/app/") {
+      return handleAppLink(request, env, url);
+    }
+
     return env.ASSETS.fetch(request);
   },
 };
+
+// 年齢表アプリの「打ちやすい1本のURL」(動画に文字で出す・チャンネルのリンク欄に置く)。
+// スマホなら OS を見てそのままストアへ、それ以外(PC・判定できない端末)は両方のボタンのページを出す。
+// ?c=xxx でキャンペーン名を変えられる(App Store の ct / Play の utm_campaign に入る)
+// /app という名前のアセットを置かないこと(アセットが先に返り、この Worker が呼ばれなくなる)
+const NENNREI_PLAY = "https://play.google.com/store/apps/details?id=com.momizi.nennrei";
+const NENNREI_APPSTORE_ID = "6822620712";
+const APPSTORE_PROVIDER = "129614527";
+
+function handleAppLink(request, env, url) {
+  const ua = request.headers.get("User-Agent") ?? "";
+  const raw = url.searchParams.get("c") ?? "";
+  const campaign = /^[a-z0-9_]{1,40}$/i.test(raw) ? raw : "site_app";
+
+  let target = null;
+  if (/iPhone|iPod/.test(ua)) {
+    // 日本語の端末は日本ストア(/jp/)。国なしだと米国ストア=英語ページになる
+    const lang = (request.headers.get("Accept-Language") ?? "").toLowerCase();
+    const country = lang.startsWith("ja") ? "/jp" : "";
+    target = `https://apps.apple.com${country}/app/id${NENNREI_APPSTORE_ID}` +
+      `?pt=${APPSTORE_PROVIDER}&ct=${campaign}&mt=8`;
+  } else if (/Android/.test(ua)) {
+    const referrer = encodeURIComponent(`utm_source=blue-crow365&utm_campaign=${campaign}`);
+    target = `${NENNREI_PLAY}&referrer=${referrer}`;
+  }
+
+  if (target) {
+    return new Response(null, {
+      status: 302,
+      headers: { Location: target, "Cache-Control": "no-store", Vary: "User-Agent" },
+    });
+  }
+  // 振り分けられない端末(PC・iPad など)には両方のボタンのページ(/download/)を、URL は /app のまま見せる
+  return env.ASSETS.fetch(new Request(new URL("/download/", url), request));
+}
 
 async function handleContact(request, env) {
   // 連投対策。バインディングが無い環境(ローカル等)では素通しにする

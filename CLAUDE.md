@@ -25,6 +25,11 @@
 - `privacy/` — アプリのプライバシーポリシー
   - `nennrei.html` — 年齢表アプリ（日英1ページ）。Play Console に登録するURLはこれ
   - `policy.css` — ポリシー専用スタイル（本体 `styles.css` とは独立）
+- `/app` — 年齢表の**打ちやすい1本のURL**(動画に文字で出す・YouTube のチャンネルのリンク欄に置く。2026-12-05)。
+  アセットではなく `src/worker.js` の `handleAppLink` が返す: iPhone→App Store(日本語端末は /jp/)、Android→Google Play に 302。
+  それ以外(PC・iPad)は `download/index.html` を URL は /app のまま見せる。`?c=xxx` で App Store の `ct` / Play の
+  `utm_campaign` を変えられる(既定 `site_app`)。**`app.html` や `app/` を置かないこと**(アセットが先に返り Worker が呼ばれない)。
+  `download/` はリンクを絶対パスで書く(/app から出たとき相対パスがずれるため)
 - `legal/tokushoho.html` — 特定商取引法に基づく表記(年齢表 iOS の年額サブスク「1年間広告なし」用。2026-12-01)。
   **氏名・住所・電話番号は「請求があれば遅滞なく開示」で省略**(法11条ただし書)。このリポジトリは PUBLIC なので
   本名・住所を書かないこと。年齢表アプリの購入の節(日本語表示のときだけ)からリンクされている。価格・自動更新・解約の
