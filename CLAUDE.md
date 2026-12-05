@@ -144,6 +144,8 @@ favicon・OGP 画像・`privacy/policy.css` も同じ青系に揃えてある(�
 
 ## セキュリティ / SEO
 
+- Cloudflare の **Always Use HTTPS は ON**(2026-12-05。それまで `http://` がそのまま 200 で返り、初回訪問のフォーム送信が平文になりえた)。
+  `www` は Worker のカスタムドメインで本体と同じ中身を出す(2026-12-05 まで www にお名前.com への NS 委任が残っていて旧ホストに飛んでいたのを削除)
 - `_headers` で CSP / HSTS / X-Frame-Options 等を Cloudflare Pages に投入
 - **CSS/JS/SVG を編集したら参照側の `?v=` を必ず上げる**。`_headers` が `/*.css` `/*.js` `/*.svg` に
   `max-age=31536000, immutable` を付けているため、クエリを変えないと再訪問者に1年間更新が届かない。
