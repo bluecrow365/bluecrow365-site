@@ -30,6 +30,12 @@
   それ以外(PC・iPad)は `download/index.html` を URL は /app のまま見せる。`?c=xxx` で App Store の `ct` / Play の
   `utm_campaign` を変えられる(既定 `site_app`)。**`app.html` や `app/` を置かないこと**(アセットが先に返り Worker が呼ばれない)。
   `download/` はリンクを絶対パスで書く(/app から出たとき相対パスがずれるため)
+- `hayamihyo/` — **年齢早見表**(2026-12-05。検索から年齢表アプリへの入口)。生まれ年ごとの満年齢・数え年・干支・和暦の表、
+  生年月日からの計算、入学年・長寿祝い・年忌法要。計算は `hayamihyo/core.js` 1か所で、規則は年齢表アプリの `lib/logic/` と揃えてある。
+  表の中身と年の文字は `node tools/build-hayamihyo.mjs` が `index.html` に焼き込む(検索エンジンと JS なしでも読めるように。手で書き換えない)。
+  **毎年12月に**スクリプトの `DEFAULT_YEAR` を翌年に上げ、index.html の年ボタン・title・description・og:title・JSON-LD の年も直して実行する
+  (年賀状・喪中はがきで翌年の年齢が調べられる時期のため)。`core.js` を変えたら `hayamihyo.js` の import と index.html の `?v=` を上げる。
+  `tools/` は `.assetsignore` で配信から外してある。アプリへのリンクは ct / utm_campaign = `site_hayami`
 - `legal/tokushoho.html` — 特定商取引法に基づく表記(年齢表 iOS の年額サブスク「1年間広告なし」用。2026-12-01)。
   **氏名・住所・電話番号は「請求があれば遅滞なく開示」で省略**(法11条ただし書)。このリポジトリは PUBLIC なので
   本名・住所を書かないこと。年齢表アプリの購入の節(日本語表示のときだけ)からリンクされている。価格・自動更新・解約の
