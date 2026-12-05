@@ -1,5 +1,5 @@
 // お問い合わせフォームを /api/contact (src/worker.js) へ送る。
-// 項目名 name / email / message は Worker 側と揃えること。
+// 項目名 name / email / message / website(honeypot) / cf-turnstile-response は Worker 側と揃えること。
 (() => {
   const form = document.querySelector('.contact-form');
   if (!form) return;
@@ -29,6 +29,9 @@
       err.hidden = false;
       btn.disabled = false;
       btn.textContent = label;
+    } finally {
+      // Turnstile のトークンは1回きり。成功・失敗どちらでも新しいものを取り直す
+      window.turnstile?.reset();
     }
   });
 })();

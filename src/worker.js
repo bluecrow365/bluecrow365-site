@@ -68,6 +68,21 @@ async function handleContact(request, env) {
     const email   = String(formData.get("email")   ?? "").trim().slice(0, 200);
     const message = String(formData.get("message") ?? "").trim().slice(0, 5000);
 
+    // honeypot(画面に見えない欄)が埋まっていたらボット。成功を装って黙って捨てる
+    // (エラーを返すと、ボット側が欄を空にして試し直す手がかりになるため)
+    if (String(formData.get("website") ?? "").trim() !== "")
+      return Response.json({ ok: true });
+
+    // Cloudflare Turnstile。シークレット未設定のままだと誰も送れなくなるので、
+    // そのときだけ確認を飛ばしてログに残す(wrangler secret put TURNSTILE_SECRET で設定)
+    if (env.TURNSTILE_SECRET) {
+      const token = String(formData.get("cf-turnstile-response") ?? "");
+      if (!token || !(await verifyTurnstile(token, request, env)))
+        return Response.json({ error: "captcha" }, { status: 403 });
+    } else {
+      console.warn("TURNSTILE_SECRET is not set; skipping Turnstile verification");
+    }
+
     if (!name || !email || !message)
       return Response.json({ error: "missing" }, { status: 400 });
 
@@ -109,5 +124,25 @@ async function handleContact(request, env) {
   } catch (err) {
     console.error("contact send error:", err);
     return Response.json({ error: "send_failed" }, { status: 500 });
+  }
+}
+
+async function verifyTurnstile(token, request, env) {
+  const body = new FormData();
+  body.append("secret", env.TURNSTILE_SECRET);
+  body.append("response", token);
+  const ip = request.headers.get("CF-Connecting-IP");
+  if (ip) body.append("remoteip", ip);
+  try {
+    const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST",
+      body,
+    });
+    const data = await res.json();
+    if (!data.success) console.warn("turnstile rejected:", data["error-codes"]);
+    return data.success === true;
+  } catch (err) {
+    console.error("turnstile verify error:", err);
+    return false;
   }
 }

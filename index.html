@@ -208,6 +208,12 @@
           <label>メールアドレス<input type="email" name="email" required autocomplete="email" /></label>
         </div>
         <label>内容<textarea name="message" rows="5" required></textarea></label>
+        <!-- ボット避けの罠(honeypot)。人には見えず、ここに何か入っていたら Worker が黙って捨てる。name は worker.js と揃える -->
+        <div class="hp" aria-hidden="true">
+          <label>ウェブサイト<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+        </div>
+        <!-- Cloudflare Turnstile。トークンは cf-turnstile-response としてフォームに自動で入る -->
+        <div class="cf-turnstile" data-sitekey="0x4AAAAAAGgx5Mv-fMWaSKbG" data-language="ja"></div>
         <button class="btn" type="submit">送信する</button>
         <p class="form-ok" role="status" hidden>送信しました。1 営業日以内にお返事します。</p>
         <p class="form-err" role="alert" hidden>送信できませんでした。通信状態を確かめて、もう一度お試しください。</p>
@@ -224,6 +230,7 @@
   </div>
 </footer>
 
-<script src="/script.js?v=3"></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script src="/script.js?v=4"></script>
 </body>
 </html>

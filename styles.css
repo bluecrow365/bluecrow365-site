@@ -187,6 +187,8 @@ h1, h2, h3 { margin: 0; }
   background: var(--bg-2); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px;
 }
 .contact-form button { justify-self: start; }
+/* honeypot: display:none だと入力を飛ばすボットがいるので画面外へ出す */
+.contact-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .form-ok, .form-err { margin: 0; }
 .form-err { color: #C2261B; }
 @media (prefers-color-scheme: dark) { .form-err { color: #FF9A8F; } }
