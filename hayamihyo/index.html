@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="2027年（令和9年）版の年齢早見表。生まれ年ごとの満年齢・数え年・干支・和暦が一覧でわかります。生年月日からの年齢計算、入学年、還暦・古希・喜寿などの長寿祝い、一周忌・三回忌などの年忌法要の早見表も。" />
+<meta name="theme-color" content="#4A80E0" />
+<meta name="format-detection" content="telephone=no" />
+<title>年齢早見表 2027年（令和9年）版｜干支・数え年・和暦・長寿祝い・年忌 | bluecrow Studio</title>
+
+<!-- 表の中身と「2027」の文字は tools/build-hayamihyo.mjs が焼き込む(検索エンジンと JS なしでも読めるように)。
+     年を変えるときは手で書き換えず、スクリプトの DEFAULT_YEAR を上げて実行し直す。 -->
+<link rel="canonical" href="https://blue-crow365.com/hayamihyo/" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="bluecrow Studio" />
+<meta property="og:locale" content="ja_JP" />
+<meta property="og:url" content="https://blue-crow365.com/hayamihyo/" />
+<meta property="og:title" content="年齢早見表 2027年（令和9年）版" />
+<meta property="og:description" content="満年齢・数え年・干支・和暦がひと目で。入学年・長寿祝い・年忌法要の早見表も。" />
+<meta property="og:image" content="https://blue-crow365.com/og-image.svg?v=2" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Murecho:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/hayamihyo/hayamihyo.css?v=1" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "年齢早見表 2027年（令和9年）版",
+  "url": "https://blue-crow365.com/hayamihyo/",
+  "inLanguage": "ja",
+  "publisher": { "@type": "Organization", "name": "bluecrow Studio", "url": "https://blue-crow365.com/" }
+}
+</script>
+</head>
+<body>
+
+<header class="hb">
+  <div class="wrap hb-inner">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>bluecrow Studio</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>年齢早見表<span class="h1-sub"><span data-bind="yearTitle">2027年（令和9年）</span>版</span></h1>
+  <p class="lead">生まれ年から、満年齢・数え年・干支・和暦がひと目でわかります。年賀状や法事、お祝いの準備にどうぞ。</p>
+
+  <div class="years" role="group" aria-label="表示する年">
+    <button type="button" data-year="2026" aria-pressed="false">2026年</button>
+    <button type="button" data-year="2027" aria-pressed="true">2027年</button>
+    <button type="button" data-year="2028" aria-pressed="false">2028年</button>
+  </div>
+
+  <nav class="toc" aria-label="このページの内容">
+    <a href="#calc">生年月日から計算</a>
+    <a href="#table">年齢早見表</a>
+    <a href="#school">入学年</a>
+    <a href="#kaju">長寿のお祝い</a>
+    <a href="#kaiki">年忌法要</a>
+  </nav>
+
+  <section id="calc" class="card">
+    <h2>生年月日から計算する</h2>
+    <form class="calc-form" id="calc-form">
+      <label for="birth">生年月日</label>
+      <input type="date" id="birth" name="birth" min="1900-01-01" max="2099-12-31" required />
+      <button type="submit">計算する</button>
+    </form>
+    <dl class="calc-result" id="calc-result" hidden></dl>
+    <noscript><p class="note">計算には JavaScript を有効にしてください。下の早見表は JavaScript なしでも見られます。</p></noscript>
+  </section>
+
+  <aside class="app">
+    <img class="app-icon" src="/assets/apps/nennrei.png" alt="" width="64" height="64" loading="lazy" />
+    <div>
+      <p class="app-title">毎年この表を開かなくても大丈夫</p>
+      <p class="app-text">誕生日を一度登録しておけば、家族みんなの年齢がアプリの中で毎年ひとりでに更新されます。誕生日の通知、干支・入学年・長寿祝い、回忌のお知らせも。データは端末の中だけ。</p>
+      <p class="app-links">
+        <a href="https://play.google.com/store/apps/details?id=com.momizi.nennrei&amp;referrer=utm_source%3Dblue-crow365%26utm_campaign%3Dsite_hayami">Google Play</a>
+        <a href="https://apps.apple.com/jp/app/id6822620712?pt=129614527&amp;ct=site_hayami&amp;mt=8">App Store</a>
+      </p>
+    </div>
+  </aside>
+
+  <section id="table">
+    <h2><span data-bind="yearTitle">2027年（令和9年）</span>の年齢早見表</h2>
+    <p class="note">「誕生日後」はその年の誕生日を迎えた後、「誕生日前」は迎える前の満年齢です。数え年は誕生日に関係なく、元日に1つ増えます。</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="年齢早見表">
+      <table class="age">
+        <thead>
+          <tr><th scope="col">生まれ年<span class="sub">和暦</span></th><th scope="col">干支</th><th scope="col">誕生日後</th><th scope="col">誕生日前</th><th scope="col">数え年</th><th scope="col">長寿祝い</th></tr>
+        </thead>
+        <tbody id="t-age">
+<tr><th scope="row">2027年<span class="sub">令和9年</span></th><td>未<span class="sub">ひつじ</span></td><td class="num">0歳</td><td class="num">—</td><td class="num">1歳</td><td></td></tr>
+<tr><th scope="row">2026年<span class="sub">令和8年</span></th><td>午<span class="sub">うま</span></td><td class="num">1歳</td><td class="num">0歳</td><td class="num">2歳</td><td></td></tr>
+<tr><th scope="row">2025年<span class="sub">令和7年</span></th><td>巳<span class="sub">み</span></td><td class="num">2歳</td><td class="num">1歳</td><td class="num">3歳</td><td></td></tr>
+<tr><th scope="row">2024年<span class="sub">令和6年</span></th><td>辰<span class="sub">たつ</span></td><td class="num">3歳</td><td class="num">2歳</td><td class="num">4歳</td><td></td></tr>
+<tr><th scope="row">2023年<span class="sub">令和5年</span></th><td>卯<span class="sub">う</span></td><td class="num">4歳</td><td class="num">3歳</td><td class="num">5歳</td><td></td></tr>
+<tr><th scope="row">2022年<span class="sub">令和4年</span></th><td>寅<span class="sub">とら</span></td><td class="num">5歳</td><td class="num">4歳</td><td class="num">6歳</td><td></td></tr>
+<tr><th scope="row">2021年<span class="sub">令和3年</span></th><td>丑<span class="sub">うし</span></td><td class="num">6歳</td><td class="num">5歳</td><td class="num">7歳</td><td></td></tr>
+<tr><th scope="row">2020年<span class="sub">令和2年</span></th><td>子<span class="sub">ね</span></td><td class="num">7歳</td><td class="num">6歳</td><td class="num">8歳</td><td></td></tr>
+<tr><th scope="row">2019年<span class="sub">平成31年/令和元年</span></th><td>亥<span class="sub">い</span></td><td class="num">8歳</td><td class="num">7歳</td><td class="num">9歳</td><td></td></tr>
+<tr><th scope="row">2018年<span class="sub">平成30年</span></th><td>戌<span class="sub">いぬ</span></td><td class="num">9歳</td><td class="num">8歳</td><td class="num">10歳</td><td></td></tr>
+<tr><th scope="row">2017年<span class="sub">平成29年</span></th><td>酉<span class="sub">とり</span></td><td class="num">10歳</td><td class="num">9歳</td><td class="num">11歳</td><td></td></tr>
+<tr><th scope="row">2016年<span class="sub">平成28年</span></th><td>申<span class="sub">さる</span></td><td class="num">11歳</td><td class="num">10歳</td><td class="num">12歳</td><td></td></tr>
+<tr><th scope="row">2015年<span class="sub">平成27年</span></th><td>未<span class="sub">ひつじ</span></td><td class="num">12歳</td><td class="num">11歳</td><td class="num">13歳</td><td></td></tr>
+<tr><th scope="row">2014年<span class="sub">平成26年</span></th><td>午<span class="sub">うま</span></td><td class="num">13歳</td><td class="num">12歳</td><td class="num">14歳</td><td></td></tr>
+<tr><th scope="row">2013年<span class="sub">平成25年</span></th><td>巳<span class="sub">み</span></td><td class="num">14歳</td><td class="num">13歳</td><td class="num">15歳</td><td></td></tr>
+<tr><th scope="row">2012年<span class="sub">平成24年</span></th><td>辰<span class="sub">たつ</span></td><td class="num">15歳</td><td class="num">14歳</td><td class="num">16歳</td><td></td></tr>
+<tr><th scope="row">2011年<span class="sub">平成23年</span></th><td>卯<span class="sub">う</span></td><td class="num">16歳</td><td class="num">15歳</td><td class="num">17歳</td><td></td></tr>
+<tr><th scope="row">2010年<span class="sub">平成22年</span></th><td>寅<span class="sub">とら</span></td><td class="num">17歳</td><td class="num">16歳</td><td class="num">18歳</td><td></td></tr>
+<tr><th scope="row">2009年<span class="sub">平成21年</span></th><td>丑<span class="sub">うし</span></td><td class="num">18歳</td><td class="num">17歳</td><td class="num">19歳</td><td></td></tr>
+<tr><th scope="row">2008年<span class="sub">平成20年</span></th><td>子<span class="sub">ね</span></td><td class="num">19歳</td><td class="num">18歳</td><td class="num">20歳</td><td></td></tr>
+<tr><th scope="row">2007年<span class="sub">平成19年</span></th><td>亥<span class="sub">い</span></td><td class="num">20歳</td><td class="num">19歳</td><td class="num">21歳</td><td></td></tr>
+<tr><th scope="row">2006年<span class="sub">平成18年</span></th><td>戌<span class="sub">いぬ</span></td><td class="num">21歳</td><td class="num">20歳</td><td class="num">22歳</td><td></td></tr>
+<tr><th scope="row">2005年<span class="sub">平成17年</span></th><td>酉<span class="sub">とり</span></td><td class="num">22歳</td><td class="num">21歳</td><td class="num">23歳</td><td></td></tr>
+<tr><th scope="row">2004年<span class="sub">平成16年</span></th><td>申<span class="sub">さる</span></td><td class="num">23歳</td><td class="num">22歳</td><td class="num">24歳</td><td></td></tr>
+<tr><th scope="row">2003年<span class="sub">平成15年</span></th><td>未<span class="sub">ひつじ</span></td><td class="num">24歳</td><td class="num">23歳</td><td class="num">25歳</td><td></td></tr>
+<tr><th scope="row">2002年<span class="sub">平成14年</span></th><td>午<span class="sub">うま</span></td><td class="num">25歳</td><td class="num">24歳</td><td class="num">26歳</td><td></td></tr>
+<tr><th scope="row">2001年<span class="sub">平成13年</span></th><td>巳<span class="sub">み</span></td><td class="num">26歳</td><td class="num">25歳</td><td class="num">27歳</td><td></td></tr>
+<tr><th scope="row">2000年<span class="sub">平成12年</span></th><td>辰<span class="sub">たつ</span></td><td class="num">27歳</td><td class="num">26歳</td><td class="num">28歳</td><td></td></tr>
+<tr><th scope="row">1999年<span class="sub">平成11年</span></th><td>卯<span class="sub">う</span></td><td class="num">28歳</td><td class="num">27歳</td><td class="num">29歳</td><td></td></tr>
+<tr><th scope="row">1998年<span class="sub">平成10年</span></th><td>寅<span class="sub">とら</span></td><td class="num">29歳</td><td class="num">28歳</td><td class="num">30歳</td><td></td></tr>
+<tr><th scope="row">1997年<span class="sub">平成9年</span></th><td>丑<span class="sub">うし</span></td><td class="num">30歳</td><td class="num">29歳</td><td class="num">31歳</td><td></td></tr>
+<tr><th scope="row">1996年<span class="sub">平成8年</span></th><td>子<span class="sub">ね</span></td><td class="num">31歳</td><td class="num">30歳</td><td class="num">32歳</td><td></td></tr>
+<tr><th scope="row">1995年<span class="sub">平成7年</span></th><td>亥<span class="sub">い</span></td><td class="num">32歳</td><td class="num">31歳</td><td class="num">33歳</td><td></td></tr>
+<tr><th scope="row">1994年<span class="sub">平成6年</span></th><td>戌<span class="sub">いぬ</span></td><td class="num">33歳</td><td class="num">32歳</td><td class="num">34歳</td><td></td></tr>
+<tr><th scope="row">1993年<span class="sub">平成5年</span></th><td>酉<span class="sub">とり</span></td><td class="num">34歳</td><td class="num">33歳</td><td class="num">35歳</td><td></td></tr>
+<tr><th scope="row">1992年<span class="sub">平成4年</span></th><td>申<span class="sub">さる</span></td><td class="num">35歳</td><td class="num">34歳</td><td class="num">36歳</td><td></td></tr>
+<tr><th scope="row">1991年<span class="sub">平成3年</span></th><td>未<span class="sub">ひつじ</span></td><td class="num">36歳</td><td class="num">35歳</td><td class="num">37歳</td><td></td></tr>
+<tr><th scope="row">1990年<span class="sub">平成2年</span></th><td>午<span class="sub">うま</span></td><td class="num">37歳</td><td class="num">36歳</td><td class="num">38歳</td><td></td></tr>
+<tr><th scope="row">1989年<span class="sub">昭和64年/平成元年</span></th><td>巳<span class="sub">み</span></td><td class="num">38歳</td><td class="num">37歳</td><td class="num">39歳</td><td></td></tr>
+<tr><th scope="row">1988年<span class="sub">昭和63年</span></th><td>辰<span class="sub">たつ</span></td><td class="num">39歳</td><td class="num">38歳</td><td class="num">40歳</td><td></td></tr>
+<tr><th scope="row">1987年<span class="sub">昭和62年</span></th><td>卯<span class="sub">う</span></td><td class="num">40歳</td><td class="num">39歳</td><td class="num">41歳</td><td></td></tr>
+<tr><th scope="row">1986年<span class="sub">昭和61年</span></th><td>寅<span class="sub">とら</span></td><td class="num">41歳</td><td class="num">40歳</td><td class="num">42歳</td><td></td></tr>
+<tr><th scope="row">1985年<span class="sub">昭和60年</span></th><td>丑<span class="sub">うし</span></td><td class="num">42歳</td><td class="num">41歳</td><td class="num">43歳</td><td></td></tr>
+<tr><th scope="row">1984年<span class="sub">昭和59年</span></th><td>子<span class="sub">ね</span></td><td class="num">43歳</td><td class="num">42歳</td><td class="num">44歳</td><td></td></tr>
+<tr><th scope="row">1983年<span class="sub">昭和58年</span></th><td>亥<span class="sub">い</span></td><td class="num">44歳</td><td class="num">43歳</td><td class="num">45歳</td><td></td></tr>
+<tr><th scope="row">1982年<span class="sub">昭和57年</span></th><td>戌<span class="sub">いぬ</span></td><td class="num">45歳</td><td class="num">44歳</td><td class="num">46歳</td><td></td></tr>
+<tr><th scope="row">1981年<span class="sub">昭和56年</span></th><td>酉<span class="sub">とり</span></td><td class="num">46歳</td><td class="num">45歳</td><td class="num">47歳</td><td></td></tr>
+<tr><th scope="row">1980年<span class="sub">昭和55年</span></th><td>申<span class="sub">さる</span></td><td class="num">47歳</td><td class="num">46歳</td><td class="num">48歳</td><td></td></tr>
+<tr><th scope="row">1979年<span class="sub">昭和54年</span></th><td>未<span class="sub">ひつじ</span></td><td class="num">48歳</td><td class="num">47歳</td><td class="num">49歳</td><td></td></tr>
+<tr><th scope="row">1978年<span class="sub">昭和53年</span></th><td>午<span class="sub">うま</span></td><td class="num">49歳</td><td class="num">48歳</td><td class="num">50歳</td><td></td></tr>
+<tr><th scope="row">1977年<span class="sub">昭和52年</span></th><td>巳<span class="sub">み</span></td><td class="num">50歳</td><td class="num">49歳</td><td class="num">51歳</td><td></td></tr>
+<tr><th scope="row">1976年<span class="sub">昭和51年</span></th><td>辰<span class="sub">たつ</span></td><td class="num">51歳</td><td class="num">50歳</td><td class="num">52歳</td><td></td></tr>
+<tr><th scope="row">1975年<span class="sub">昭和50年</span></th><td>卯<span class="sub">う</span></td><td class="num">52歳</td><td class="num">51歳</td><td class="num">53歳</td><td></td></tr>
+<tr><th scope="row">1974年<span class="sub">昭和49年</span></th><td>寅<span class="sub">とら</span></td><td class="num">53歳</td><td class="num">52歳</td><td class="num">54歳</td><td></td></tr>
+<tr><th scope="row">1973年<span class="sub">昭和48年</span></th><td>丑<span class="sub">うし</span></td><td class="num">54歳</td><td class="num">53歳</td><td class="num">55歳</td><td></td></tr>
+<tr><th scope="row">1972年<span class="sub">昭和47年</span></th><td>子<span class="sub">ね</span></td><td class="num">55歳</td><td class="num">54歳</td><td class="num">56歳</td><td></td></tr>
+<tr><th scope="row">1971年<span class="sub">昭和46年</span></th><td>亥<span class="sub">い</span></td><td class="num">56歳</td><td class="num">55歳</td><td class="num">57歳</td><td></td></tr>
+<tr><th scope="row">1970年<span class="sub">昭和45年</span></th><td>戌<span class="sub">いぬ</span></td><td class="num">57歳</td><td class="num">56歳</td><td class="num">58歳</td><td></td></tr>
+<tr><th scope="row">1969年<span class="sub">昭和44年</span></th><td>酉<span class="sub">とり</span></td><td class="num">58歳</td><td class="num">57歳</td><td class="num">59歳</td><td></td></tr>
+<tr><th scope="row">1968年<span class="sub">昭和43年</span></th><td>申<span class="sub">さる</span></td><td class="num">59歳</td><td class="num">58歳</td><td class="num">60歳</td><td></td></tr>
+<tr class="is-kaju"><th scope="row">1967年<span class="sub">昭和42年</span></th><td>未<span class="sub">ひつじ</span></td><td class="num">60歳</td><td class="num">59歳</td><td class="num">61歳</td><td>還暦</td></tr>
+<tr><th scope="row">1966年<span class="sub">昭和41年</span></th><td>午<span class="sub">うま</span></td><td class="num">61歳</td><td class="num">60歳</td><td class="num">62歳</td><td></td></tr>
+<tr><th scope="row">1965年<span class="sub">昭和40年</span></th><td>巳<span class="sub">み</span></td><td class="num">62歳</td><td class="num">61歳</td><td class="num">63歳</td><td></td></tr>
+<tr><th scope="row">1964年<span class="sub">昭和39年</span></th><td>辰<span class="sub">たつ</span></td><td class="num">63歳</td><td class="num">62歳</td><td class="num">64歳</td><td></td></tr>
+<tr><th scope="row">1963年<span class="sub">昭和38年</span></th><td>卯<span class="sub">う</span></td><td class="num">64歳</td><td class="num">63歳</td><td class="num">65歳</td><td></td></tr>
+<tr><th scope="row">1962年<span class="sub">昭和37年</span></th><td>寅<span class="sub">とら</span></td><td class="num">65歳</td><td class="num">64歳</td><td class="num">66歳</td><td></td></tr>
+<tr><th scope="row">1961年<span class="sub">昭和36年</span></th><td>丑<span class="sub">うし</span></td><td class="num">66歳</td><td class="num">65歳</td><td class="num">67歳</td><td></td></tr>
+<tr><th scope="row">1960年<span class="sub">昭和35年</span></th><td>子<span class="sub">ね</span></td><td class="num">67歳</td><td class="num">66歳</td><td class="num">68歳</td><td></td></tr>
+<tr><th scope="row">1959年<span class="sub">昭和34年</span></th><td>亥<span class="sub">い</span></td><td class="num">68歳</td><td class="num">67歳</td><td class="num">69歳</td><td></td></tr>
+<tr class="is-kaju"><th scope="row">1958年<span class="sub">昭和33年</span></th><td>戌<span class="sub">いぬ</span></td><td class="num">69歳</td><td class="num">68歳</td><td class="num">70歳</td><td>古希</td></tr>
+<tr><th scope="row">1957年<span class="sub">昭和32年</span></th><td>酉<span class="sub">とり</span></td><td class="num">70歳</td><td class="num">69歳</td><td class="num">71歳</td><td></td></tr>
+<tr><th scope="row">1956年<span class="sub">昭和31年</span></th><td>申<span class="sub">さる</span></td><td class="num">71歳</td><td class="num">70歳</td><td class="num">72歳</td><td></td></tr>
+<tr><th scope="row">1955年<span class="sub">昭和30年</span></th><td>未<span class="sub">ひつじ</span></td><td class="num">72歳</td><td class="num">71歳</td><td class="num">73歳</td><td></td></tr>
+<tr><th scope="row">1954年<span class="sub">昭和29年</span></th><td>午<span class="sub">うま</span></td><td class="num">73歳</td><td class="num">72歳</td><td class="num">74歳</td><td></td></tr>
+<tr><th scope="row">1953年<span class="sub">昭和28年</span></th><td>巳<span class="sub">み</span></td><td class="num">74歳</td><td class="num">73歳</td><td class="num">75歳</td><td></td></tr>
+<tr><th scope="row">1952年<span class="sub">昭和27年</span></th><td>辰<span class="sub">たつ</span></td><td class="num">75歳</td><td class="num">74歳</td><td class="num">76歳</td><td></td></tr>
+<tr class="is-kaju"><th scope="row">1951年<span class="sub">昭和26年</span></th><td>卯<span class="sub">う</span></td><td class="num">76歳</td><td class="num">75歳</td><td class="num">77歳</td><td>喜寿</td></tr>
+<tr><th scope="row">1950年<span class="sub">昭和25年</span></th><td>寅<span class="sub">とら</span></td><td class="num">77歳</td><td class="num">76歳</td><td class="num">78歳</td><td></td></tr>
+<tr><th scope="row">1949年<span class="sub">昭和24年</span></th><td>丑<span class="sub">うし</span></td><td class="num">78歳</td><td class="num">77歳</td><td class="num">79歳</td><td></td></tr>
+<tr class="is-kaju"><th scope="row">1948年<span class="sub">昭和23年</span></th><td>子<span class="sub">ね</span></td><td class="num">79歳</td><td class="num">78歳</td><td class="num">80歳</td><td>傘寿</td></tr>
+<tr><th scope="row">1947年<span class="sub">昭和22年</span></th><td>亥<span class="sub">い</span></td><td class="num">80歳</td><td class="num">79歳</td><td class="num">81歳</td><td></td></tr>
+<tr><th scope="row">1946年<span class="sub">昭和21年</span></th><td>戌<span class="sub">いぬ</span></td><td class="num">81歳</td><td class="num">80歳</td><td class="num">82歳</td><td></td></tr>
+<tr><th scope="row">1945年<span class="sub">昭和20年</span></th><td>酉<span class="sub">とり</span></td><td class="num">82歳</td><td class="num">81歳</td><td class="num">83歳</td><td></td></tr>
+<tr><th scope="row">1944年<span class="sub">昭和19年</span></th><td>申<span class="sub">さる</span></td><td class="num">83歳</td><td class="num">82歳</td><td class="num">84歳</td><td></td></tr>
+<tr><th scope="row">1943年<span class="sub">昭和18年</span></th><td>未<span class="sub">ひつじ</span></td><td class="num">84歳</td><td class="num">83歳</td><td class="num">85歳</td><td></td></tr>
+<tr><th scope="row">1942年<span class="sub">昭和17年</span></th><td>午<span class="sub">うま</span></td><td class="num">85歳</td><td class="num">84歳</td><td class="num">86歳</td><td></td></tr>
+<tr><th scope="row">1941年<span class="sub">昭和16年</span></th><td>巳<span class="sub">み</span></td><td class="num">86歳</td><td class="num">85歳</td><td class="num">87歳</td><td></td></tr>
+<tr class="is-kaju"><th scope="row">1940年<span class="sub">昭和15年</span></th><td>辰<span class="sub">たつ</span></td><td class="num">87歳</td><td class="num">86歳</td><td class="num">88歳</td><td>米寿</td></tr>
+<tr><th scope="row">1939年<span class="sub">昭和14年</span></th><td>卯<span class="sub">う</span></td><td class="num">88歳</td><td class="num">87歳</td><td class="num">89歳</td><td></td></tr>
+<tr class="is-kaju"><th scope="row">1938年<span class="sub">昭和13年</span></th><td>寅<span class="sub">とら</span></td><td class="num">89歳</td><td class="num">88歳</td><td class="num">90歳</td><td>卒寿</td></tr>
+<tr><th scope="row">1937年<span class="sub">昭和12年</span></th><td>丑<span class="sub">うし</span></td><td class="num">90歳</td><td class="num">89歳</td><td class="num">91歳</td><td></td></tr>
+<tr><th scope="row">1936年<span class="sub">昭和11年</span></th><td>子<span class="sub">ね</span></td><td class="num">91歳</td><td class="num">90歳</td><td class="num">92歳</td><td></td></tr>
+<tr><th scope="row">1935年<span class="sub">昭和10年</span></th><td>亥<span class="sub">い</span></td><td class="num">92歳</td><td class="num">91歳</td><td class="num">93歳</td><td></td></tr>
+<tr><th scope="row">1934年<span class="sub">昭和9年</span></th><td>戌<span class="sub">いぬ</span></td><td class="num">93歳</td><td class="num">92歳</td><td class="num">94歳</td><td></td></tr>
+<tr><th scope="row">1933年<span class="sub">昭和8年</span></th><td>酉<span class="sub">とり</span></td><td class="num">94歳</td><td class="num">93歳</td><td class="num">95歳</td><td></td></tr>
+<tr><th scope="row">1932年<span class="sub">昭和7年</span></th><td>申<span class="sub">さる</span></td><td class="num">95歳</td><td class="num">94歳</td><td class="num">96歳</td><td></td></tr>
+<tr><th scope="row">1931年<span class="sub">昭和6年</span></th><td>未<span class="sub">ひつじ</span></td><td class="num">96歳</td><td class="num">95歳</td><td class="num">97歳</td><td></td></tr>
+<tr><th scope="row">1930年<span class="sub">昭和5年</span></th><td>午<span class="sub">うま</span></td><td class="num">97歳</td><td class="num">96歳</td><td class="num">98歳</td><td></td></tr>
+<tr class="is-kaju"><th scope="row">1929年<span class="sub">昭和4年</span></th><td>巳<span class="sub">み</span></td><td class="num">98歳</td><td class="num">97歳</td><td class="num">99歳</td><td>白寿</td></tr>
+<tr class="is-kaju"><th scope="row">1928年<span class="sub">昭和3年</span></th><td>辰<span class="sub">たつ</span></td><td class="num">99歳</td><td class="num">98歳</td><td class="num">100歳</td><td>百寿</td></tr>
+<tr><th scope="row">1927年<span class="sub">昭和2年</span></th><td>卯<span class="sub">う</span></td><td class="num">100歳</td><td class="num">99歳</td><td class="num">101歳</td><td></td></tr>
+<tr><th scope="row">1926年<span class="sub">大正15年/昭和元年</span></th><td>寅<span class="sub">とら</span></td><td class="num">101歳</td><td class="num">100歳</td><td class="num">102歳</td><td></td></tr>
+<tr><th scope="row">1925年<span class="sub">大正14年</span></th><td>丑<span class="sub">うし</span></td><td class="num">102歳</td><td class="num">101歳</td><td class="num">103歳</td><td></td></tr>
+<tr><th scope="row">1924年<span class="sub">大正13年</span></th><td>子<span class="sub">ね</span></td><td class="num">103歳</td><td class="num">102歳</td><td class="num">104歳</td><td></td></tr>
+<tr><th scope="row">1923年<span class="sub">大正12年</span></th><td>亥<span class="sub">い</span></td><td class="num">104歳</td><td class="num">103歳</td><td class="num">105歳</td><td></td></tr>
+<tr><th scope="row">1922年<span class="sub">大正11年</span></th><td>戌<span class="sub">いぬ</span></td><td class="num">105歳</td><td class="num">104歳</td><td class="num">106歳</td><td></td></tr>
+<tr><th scope="row">1921年<span class="sub">大正10年</span></th><td>酉<span class="sub">とり</span></td><td class="num">106歳</td><td class="num">105歳</td><td class="num">107歳</td><td></td></tr>
+<tr><th scope="row">1920年<span class="sub">大正9年</span></th><td>申<span class="sub">さる</span></td><td class="num">107歳</td><td class="num">106歳</td><td class="num">108歳</td><td></td></tr>
+</tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="school">
+    <h2><span data-bind="year">2027</span>年4月に入学する人</h2>
+    <p class="note">4月2日から翌年4月1日までに生まれた人が同じ学年です（4月1日生まれは早生まれで、前の学年に入ります）。</p>
+    <table class="list">
+      <tbody id="t-school">
+<tr><th scope="row">小学校入学</th><td>2020年4月2日 〜 2021年4月1日</td></tr>
+<tr><th scope="row">中学校入学</th><td>2014年4月2日 〜 2015年4月1日</td></tr>
+<tr><th scope="row">高校入学</th><td>2011年4月2日 〜 2012年4月1日</td></tr>
+<tr><th scope="row">大学（現役）入学</th><td>2008年4月2日 〜 2009年4月1日</td></tr>
+</tbody>
+    </table>
+  </section>
+
+  <section id="kaju">
+    <h2><span data-bind="year">2027</span>年に長寿のお祝いを迎える人</h2>
+    <p class="note">数え年で数えています（還暦は満60歳の年と同じ）。古希から先を満年齢で祝うご家庭では、この表の翌年になります。</p>
+    <table class="list">
+      <tbody id="t-kaju">
+<tr><th scope="row">還暦</th><td class="num">数え61歳</td><td>1967年（昭和42年）生まれ</td></tr>
+<tr><th scope="row">古希</th><td class="num">数え70歳</td><td>1958年（昭和33年）生まれ</td></tr>
+<tr><th scope="row">喜寿</th><td class="num">数え77歳</td><td>1951年（昭和26年）生まれ</td></tr>
+<tr><th scope="row">傘寿</th><td class="num">数え80歳</td><td>1948年（昭和23年）生まれ</td></tr>
+<tr><th scope="row">米寿</th><td class="num">数え88歳</td><td>1940年（昭和15年）生まれ</td></tr>
+<tr><th scope="row">卒寿</th><td class="num">数え90歳</td><td>1938年（昭和13年）生まれ</td></tr>
+<tr><th scope="row">白寿</th><td class="num">数え99歳</td><td>1929年（昭和4年）生まれ</td></tr>
+<tr><th scope="row">百寿</th><td class="num">数え100歳</td><td>1928年（昭和3年）生まれ</td></tr>
+</tbody>
+    </table>
+  </section>
+
+  <section id="kaiki">
+    <h2><span data-bind="year">2027</span>年の年忌法要（回忌）</h2>
+    <p class="note">一周忌は亡くなった翌年、三回忌からは亡くなった年を1年目として数えます（三回忌は満2年）。宗派や地域で違うことがあるので、お寺にもご確認ください。</p>
+    <table class="list">
+      <tbody id="t-kaiki">
+<tr><th scope="row">一周忌</th><td>2026年（令和8年）に亡くなった方</td></tr>
+<tr><th scope="row">三回忌</th><td>2025年（令和7年）に亡くなった方</td></tr>
+<tr><th scope="row">七回忌</th><td>2021年（令和3年）に亡くなった方</td></tr>
+<tr><th scope="row">十三回忌</th><td>2015年（平成27年）に亡くなった方</td></tr>
+<tr><th scope="row">十七回忌</th><td>2011年（平成23年）に亡くなった方</td></tr>
+<tr><th scope="row">二十三回忌</th><td>2005年（平成17年）に亡くなった方</td></tr>
+<tr><th scope="row">二十七回忌</th><td>2001年（平成13年）に亡くなった方</td></tr>
+<tr><th scope="row">三十三回忌</th><td>1995年（平成7年）に亡くなった方</td></tr>
+<tr><th scope="row">三十七回忌</th><td>1991年（平成3年）に亡くなった方</td></tr>
+<tr><th scope="row">五十回忌</th><td>1978年（昭和53年）に亡くなった方</td></tr>
+</tbody>
+    </table>
+  </section>
+
+  <aside class="app app-end">
+    <img class="app-icon" src="/assets/apps/nennrei.png" alt="" width="64" height="64" loading="lazy" />
+    <div>
+      <p class="app-title">あれ？何歳だっけ！？</p>
+      <p class="app-text">家族の年齢、もう忘れない。年齢早見表・法要・アドレス帳がひとつになった無料アプリです。</p>
+      <p class="app-links">
+        <a href="https://play.google.com/store/apps/details?id=com.momizi.nennrei&amp;referrer=utm_source%3Dblue-crow365%26utm_campaign%3Dsite_hayami">Google Play</a>
+        <a href="https://apps.apple.com/jp/app/id6822620712?pt=129614527&amp;ct=site_hayami&amp;mt=8">App Store</a>
+      </p>
+    </div>
+  </aside>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><a href="/">bluecrow Studio</a> ・ <a href="/privacy/nennrei.html">年齢表のプライバシーポリシー</a></p>
+    <p>© 2026 bluecrow Studio</p>
+  </div>
+</footer>
+
+<script type="module" src="/hayamihyo/hayamihyo.js?v=1"></script>
+</body>
+</html>

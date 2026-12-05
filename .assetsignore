@@ -16,3 +16,4 @@ wrangler.toml
 CLAUDE.md
 *.md
 samples/.gitkeep
+tools/
