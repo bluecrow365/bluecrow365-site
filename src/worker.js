@@ -9,7 +9,9 @@ export default {
       return new Response("Method Not Allowed", { status: 405 });
     }
 
-    if (url.pathname === "/app" || url.pathname === "/app/") {
+    // 動画を見て手で打つ URL なので大文字小文字は問わない(/App は端末の自動大文字化で起きうる)
+    const lower = url.pathname.toLowerCase();
+    if (lower === "/app" || lower === "/app/") {
       return handleAppLink(request, env, url);
     }
 
