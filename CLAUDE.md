@@ -69,7 +69,9 @@ python -m http.server 8000
 ⚠️ 実体は **Worker with Assets**(`wrangler.toml`)で、`[assets] directory = "."` が**リポジトリ直下を丸ごと配信する**。
 2026-10-14 まで `.git/`・`src/worker.js`・この `CLAUDE.md` まで誰でも取得できた。**公開しないファイルを足したら
 `.assetsignore` にも足す**こと。デプロイ後は `https://blue-crow365.com/.git/HEAD` が 200 でないことを確かめる。
-問い合わせ API は IP ごとに 60 秒 3 回まで(`[[ratelimits]]`)。Workers Logs は有効(`[observability]`)
+問い合わせ API は IP ごとに 60 秒 3 回まで(`[[ratelimits]]`)。
+問い合わせのボット対策(2026-12-05): **Cloudflare Turnstile**(ウィジェット `blue-crow365 contact`、サイトキーは `index.html`、シークレットは Worker の Secret `TURNSTILE_SECRET`)と **honeypot**(見えない欄 `website`。埋まっていたら成功を装って捨てる)。シークレットが無いと Turnstile の確認は飛ばされる(ログに警告)ので消さないこと。CSP に `challenges.cloudflare.com` を足してある。
+`*.css` / `*.js` は `immutable` で1年キャッシュされるので、**中身を変えたら `?v=` を必ず上げる**(2026-12-05 に忘れて honeypot が見えた)Workers Logs は有効(`[observability]`)
 `[assets]` の `binding = "ASSETS"` は消さない。無いと `env.ASSETS` が undefined になり、アセットに無いパスが 404 ではなく
 500 (error code 1101) になる(2026-11-03 まで実際にそうだった)。空の POST が 500 なのは worker.js の try の仕様
 
