@@ -152,6 +152,9 @@ favicon・OGP 画像・`privacy/policy.css` も同じ青系に揃えてある(�
 
 ## セキュリティ / SEO
 
+- **Google Search Console** を 2026-12-05 に導入(ドメインプロパティ `sc-domain:blue-crow365.com`)。所有権の確認は Cloudflare DNS のルート(@)の TXT `google-site-verification=…`。
+  **この TXT を消すと確認が外れる**(DNS を整理するとき注意)。sitemap 送信済み。ページを足したら `sitemap.xml` にも足す
+
 - Cloudflare の **Always Use HTTPS は ON**(2026-12-05。それまで `http://` がそのまま 200 で返り、初回訪問のフォーム送信が平文になりえた)。
   `www` は Worker のカスタムドメインで本体と同じ中身を出す(2026-12-05 まで www にお名前.com への NS 委任が残っていて旧ホストに飛んでいたのを削除)
 - DNS(2026-12-05 整理後は9行): MX×3・SPF・DKIM(`cf2024-1._domainkey`)は Email Routing のもの、DMARC は DMARC Management が足した
