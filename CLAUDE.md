@@ -146,6 +146,10 @@ favicon・OGP 画像・`privacy/policy.css` も同じ青系に揃えてある(�
 
 - Cloudflare の **Always Use HTTPS は ON**(2026-12-05。それまで `http://` がそのまま 200 で返り、初回訪問のフォーム送信が平文になりえた)。
   `www` は Worker のカスタムドメインで本体と同じ中身を出す(2026-12-05 まで www にお名前.com への NS 委任が残っていて旧ホストに飛んでいたのを削除)
+- DNS(2026-12-05 整理後は9行): MX×3・SPF・DKIM(`cf2024-1._domainkey`)は Email Routing のもの、DMARC は DMARC Management が足した
+  `p=none`(報告は Cloudflare の DMARC Management 画面で見る。問題なければ quarantine へ上げる)。Cloudflare 移管時の取り込みで
+  よくあるサブドメイン16個(aws/dev/mail/_dmarc/_domainkey など)に**お名前.com への NS 委任**が入っていて、DKIM の鍵も DMARC も
+  外から見えていなかった→全部削除した。**お名前.com への NS を足し直さないこと**(サブドメイン乗っ取りの余地になる)
 - `_headers` で CSP / HSTS / X-Frame-Options 等を Cloudflare Pages に投入
 - **CSS/JS/SVG を編集したら参照側の `?v=` を必ず上げる**。`_headers` が `/*.css` `/*.js` `/*.svg` に
   `max-age=31536000, immutable` を付けているため、クエリを変えないと再訪問者に1年間更新が届かない。
